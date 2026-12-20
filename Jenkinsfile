@@ -31,8 +31,8 @@ pipeline {
         }
     }
     post {
-        always { }
-        failure { }
-        success { }
+        always { echo "All the pipeline stages are completed"}
+        failure { echo "The pipeline has failed, please check the logs"}
+        success { echo "The stages of the pipeline are successfully completed" }
     }
 }
