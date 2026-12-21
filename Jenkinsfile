@@ -8,9 +8,6 @@ pipeline {
         choice(name:'CodeCheckout',choices:['Yes','No'],description:'Flag for checking out code')
 
     }
-    environment {
-
-    }
     stages {
         stage("Checkout")
         {
