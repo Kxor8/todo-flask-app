@@ -1,8 +1,11 @@
 #! /usr/bin/env groovy
-@Library('')_
+//@Library('')_
 pipeline {
-    agent any
+    agent {
+        label 'linux-agentbuild'
+    }
     parameters {
+        choice(name:'CodeCheckout',choices:['Yes','No'],description:'Flag for checking out code')
 
     }
     environment {
@@ -11,10 +14,19 @@ pipeline {
     stages {
         stage("Checkout")
         {
-
+            when {
+                expression{
+                    params.CodeCheckout=='Yes'
+                }
+            }
+            steps{
+                checkout scm
+            }
+        
         }
         stage("Build")
         {
+
 
         }
         stage("Test")
