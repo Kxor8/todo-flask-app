@@ -1,5 +1,5 @@
 #! /usr/bin/env groovy
-//@Library('')_
+@Library('Jenkins-shared-library')_
 pipeline {
     agent {
         label 'linux-agent'
@@ -25,14 +25,7 @@ pipeline {
         {
             steps{
                     script {
-                        withCredentials([
-                        usernamePassword(credentialsId:'docker-jenkins', usernameVariable:'DOCKER_USER',
-                        passwordVariable:'DOCKER_PWD')
-                    ])
-                        {
-                        sh 'docker build --check .'
-                        sh 'docker build -t $DOCKER_USER/todo-flask-app:rel-1.0 .'
-                        }
+                        docker_build()
                     }
             }
 
@@ -41,11 +34,7 @@ pipeline {
         {
             steps{
                     script{
-                         sh '''
-                            python3 -m venv .venv
-                            .venv/bin/pip install -r requirements.txt pytest
-                            .venv/bin/python -m pytest -q
-                        '''
+                         app_test()
                     }
             }
 
@@ -54,15 +43,7 @@ pipeline {
         {
             steps{
                 script {
-                    withCredentials([
-                        usernamePassword(credentialsId:'docker-jenkins', usernameVariable:'DOCKER_USER',
-                        passwordVariable:'DOCKER_PWD')
-                    ])
-                    {
-                        sh "echo $DOCKER_PWD | docker login -u $DOCKER_USER --password-stdin"
-                        sh 'docker push $DOCKER_USER/todo-flask-app:rel-1.0'
-                        sh 'docker pull $DOCKER_USER/todo-flask-app:rel-1.0'
-                    }
+                    docker_push()
                 }
             }
 
@@ -71,7 +52,7 @@ pipeline {
         {
             steps{
                     script {
-                   sh 'docker compose -f docker-compose.yml up --detach'
+                   docker_run()
                 }
             }
         }
