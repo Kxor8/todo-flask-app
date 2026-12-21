@@ -26,20 +26,40 @@ pipeline {
         }
         stage("Build")
         {
-
+            steps{
+                    echo "Build"
+            }
 
         }
         stage("Test")
         {
+            steps{
+                    echo "Test"
+            }
 
         }
         stage("Build & push image")
         {
+            steps{
+                script {
+                    withCredentials([
+                        usernamePassword(credentialsId:'docker-jenkins', usernameVariable:'DOCKER_USER',
+                        passwordVariable:'DOCKER_PWD')
+                    ])
+                    {
+                        sh 'docker build -t todo-flask-app/todo-app:rel-1.0'
+                        sh "echo $DOCKER_PWD | docker login -u $DOCKER_USER --password -stdin"
+                        sh 'docker psuh todo-flask-app/todo-app:rel-1.0'
+                    }
+                }
+            }
 
         }
         stage("deploy")
         {
-
+            steps{
+                    echo "Deploy"
+            }
         }
     }
     post {
