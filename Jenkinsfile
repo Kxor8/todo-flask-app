@@ -2,7 +2,7 @@
 //@Library('')_
 pipeline {
     agent {
-        label 'linux-agentbuild'
+        label 'linux-agent'
     }
     parameters {
         choice(name:'CodeCheckout',choices:['Yes','No'],description:'Flag for checking out code')
