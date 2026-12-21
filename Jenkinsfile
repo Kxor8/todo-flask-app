@@ -44,7 +44,7 @@ pipeline {
                         passwordVariable:'DOCKER_PWD')
                     ])
                     {
-                        sh 'docker build -t todo-flask-app/todo-app:rel-1.0'
+                        sh 'docker build -t todo-flask-app/todo-app:rel-1.0 .'
                         sh "echo $DOCKER_PWD | docker login -u $DOCKER_USER --password -stdin"
                         sh 'docker psuh todo-flask-app/todo-app:rel-1.0'
                     }
