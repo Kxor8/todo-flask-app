@@ -25,8 +25,12 @@ pipeline {
         {
             steps{
                     script {
+                        withCredentials([
+                        usernamePassword(credentialsId:'docker-jenkins', usernameVariable:'DOCKER_USER',
+                        passwordVariable:'DOCKER_PWD')
+                    ])
                         sh 'docker build --check .'
-                        sh 'docker build -t todo-flask-app/todo-app:rel-1.0 .'
+                        sh 'docker build -t $DOCKER_USER/todo-flask-app:rel-1.0 .'
                     }
             }
 
@@ -54,8 +58,8 @@ pipeline {
                     ])
                     {
                         sh "echo $DOCKER_PWD | docker login -u $DOCKER_USER --password-stdin"
-                        sh 'docker push todo-flask-app/todo-app:rel-1.0'
-                        sh 'docker pull todo-flask-app/todo-app'
+                        sh 'docker push $DOCKER_USER/todo-flask-app:rel-1.0'
+                        sh 'docker pull $DOCKER_USER/todo-flask-app:rel-1.0'
                     }
                 }
             }
