@@ -29,8 +29,10 @@ pipeline {
                         usernamePassword(credentialsId:'docker-jenkins', usernameVariable:'DOCKER_USER',
                         passwordVariable:'DOCKER_PWD')
                     ])
+                        {
                         sh 'docker build --check .'
                         sh 'docker build -t $DOCKER_USER/todo-flask-app:rel-1.0 .'
+                        }
                     }
             }
 
