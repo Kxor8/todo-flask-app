@@ -21,21 +21,26 @@ pipeline {
             }
         
         }
-        stage("Build")
+        stage("Build ")
         {
             steps{
-                    echo "Build"
+                    script {
+                        sh 'docker build --check .'
+                        sh 'docker build -t todo-flask-app/todo-app:rel-1.0 .'
+                    }
             }
 
         }
         stage("Test")
         {
             steps{
-                    echo "Test"
+                    script{
+                        sh 'pytest -q'
+                    }
             }
 
         }
-        stage("Build & push image")
+        stage("Push image")
         {
             steps{
                 script {
@@ -44,9 +49,9 @@ pipeline {
                         passwordVariable:'DOCKER_PWD')
                     ])
                     {
-                        sh 'docker build -t todo-flask-app/todo-app:rel-1.0 .'
                         sh "echo $DOCKER_PWD | docker login -u $DOCKER_USER --password -stdin"
-                        sh 'docker psuh todo-flask-app/todo-app:rel-1.0'
+                        sh 'docker push $DOCKER_USER/todo-flask-app/todo-app:rel-1.0'
+                        sh 'docker pull $DOCKER_USER/todo-flask-app/todo-app'
                     }
                 }
             }
@@ -55,7 +60,9 @@ pipeline {
         stage("deploy")
         {
             steps{
-                    echo "Deploy"
+                    script {
+                   sh 'docker compose -f docker-compose.yml up'
+                }
             }
         }
     }
