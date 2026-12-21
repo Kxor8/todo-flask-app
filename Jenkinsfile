@@ -54,8 +54,8 @@ pipeline {
                     ])
                     {
                         sh "echo $DOCKER_PWD | docker login -u $DOCKER_USER --password-stdin"
-                        sh 'docker push $DOCKER_USER/todo-flask-app/todo-app:rel-1.0'
-                        sh 'docker pull $DOCKER_USER/todo-flask-app/todo-app'
+                        sh 'docker push todo-flask-app/todo-app:rel-1.0'
+                        sh 'docker pull todo-flask-app/todo-app'
                     }
                 }
             }
