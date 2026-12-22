@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: todo-app
+  name: todo-app
+  namespace: todo-cluster
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: todo-app
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: todo-app
+    spec:
+      containers:
+      - image: kxodocker/todo-flask-app:rel-1.0
+        name: todo-flask-app
+        ports:
+        - containerPort: 5000
+        resources: {}
+        volumeMounts:
+        - name: todo-data
+          mountPath: /data
+      volumes:
+        - name: todo-data
+          persistentVolumeClaim:
+            claimName: todo-pvc
