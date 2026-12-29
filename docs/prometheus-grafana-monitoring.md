@@ -31,4 +31,4 @@ Created a Grafana alert rule named `Todo-App-Pod-Health` to monitor the number o
 - Verified that the alert changed to Firing.
 - Scaled the Deployment back to 2 replicas and verified that the alert returned to Normal.
 
-This helped validate that Grafana can detect changes in Kubernetes workload health!
+This helped validate that Grafana can detect changes in Kubernetes > workload health!
