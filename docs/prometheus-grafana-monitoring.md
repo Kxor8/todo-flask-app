@@ -24,7 +24,7 @@ This setup helps improve application visibility and makes troubleshooting easier
 
 Created a Grafana alert rule named `Todo-App-Pod-Health` to monitor the number of running Todo application Pods.
 
-- Used PromQL to count running Pods.
+- Used PromQL to count running Pods
 - Configured the alert to fire when the number of running Pods drops below 2.
 - Set the evaluation interval to 1 minute.
 - Tested the alert by scaling the Deployment from 2 replicas to 1.
